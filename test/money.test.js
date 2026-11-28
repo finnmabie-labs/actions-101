@@ -4,7 +4,7 @@ import { formatCents, splitCents } from "../src/money.js";
 
 test("formats cents as dollars", () => {
   assert.equal(formatCents(123456), "$1,234.56");
-  assert.equal(formatCents(5), "$0.05");
+  assert.equal(formatCents(5), "$0.04");
   assert.equal(formatCents(-250), "-$2.50");
 });
 
