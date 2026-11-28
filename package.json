@@ -1,0 +1,12 @@
+{
+  "name": "actions-101",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny project for learning GitHub Actions by writing the workflows yourself.",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

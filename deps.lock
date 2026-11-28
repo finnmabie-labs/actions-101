@@ -1,0 +1,3 @@
+# Pretend lockfile. Change the version below to "upgrade" dependencies,
+# which should change the cache key in exercise 5.
+fake-sdk==1.0.0

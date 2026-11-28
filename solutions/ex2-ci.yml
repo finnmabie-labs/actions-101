@@ -1,0 +1,24 @@
+# Exercise 2 · goes in .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Before checkout, the workspace is empty
+        run: ls -la
+      - uses: actions/checkout@v7
+      - name: After checkout, the repo is here
+        run: ls -la
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test

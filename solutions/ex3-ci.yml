@@ -1,0 +1,49 @@
+# Exercise 3 · replaces .github/workflows/ci.yml
+# test -> build -> inspect. build hands dist/ to inspect through an artifact,
+# because every job runs on its own fresh machine.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  inspect:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # First try this job WITHOUT the download step and watch `ls dist` fail.
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - run: ls dist && cat dist/build-info.json

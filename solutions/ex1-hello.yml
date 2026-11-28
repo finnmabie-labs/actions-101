@@ -1,0 +1,23 @@
+# Exercise 1 · goes in .github/workflows/hello.yml
+name: Hello
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from $RUNNER_NAME on $RUNNER_OS ($RUNNER_ARCH)"
+      - name: What machine is this?
+        run: |
+          uname -a
+          echo "cores: $(nproc)"
+          free -h
+          df -h /
+      - name: What's in the working directory?
+        run: |
+          pwd
+          ls -la

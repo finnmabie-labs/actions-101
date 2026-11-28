@@ -1,0 +1,31 @@
+# Exercise 5 · goes in .github/workflows/cache.yml
+name: Cache
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # Step A. The good key. Same deps.lock -> same key -> exact hit.
+      - name: Restore fake dependencies
+        uses: actions/cache@v6
+        with:
+          path: .fake-deps
+          key: fake-deps-${{ runner.os }}-${{ hashFiles('deps.lock') }}
+          # Step C adds this line. A prefix match restores the newest older entry
+          # when there's no exact hit, which is a "partial" hit.
+          restore-keys: |
+            fake-deps-${{ runner.os }}-
+
+      # Step B. Swap the key above for this one and push twice. It misses every
+      # time, because github.sha changes on every commit.
+      #   key: fake-deps-${{ runner.os }}-${{ github.sha }}
+
+      - name: Install fake dependencies (slow on a miss)
+        run: ./scripts/expensive-setup.sh

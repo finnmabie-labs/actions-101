@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.fake-deps/
+.DS_Store
