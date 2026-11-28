@@ -1,0 +1,17 @@
+name: Hello
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: What's in the working directory?
+        run: |
+          ls -la
+      - uses: actions/checkout@v7
+      - name: What's in the working directory after?
+        run: |
+          ls -la
