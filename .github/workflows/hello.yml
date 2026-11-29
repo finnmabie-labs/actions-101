@@ -6,7 +6,7 @@ on:
 
 jobs:
   hello:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Say hello
         run: echo "Hello from $RUNNER_NAME on $RUNNER_OS ($RUNNER_ARCH)"
