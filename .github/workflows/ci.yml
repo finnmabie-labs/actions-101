@@ -44,10 +44,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
-      - run: ls dist && cat dist/build-info.json
-      - uses: actions/checkout@v7
       - run: ls dist && cat dist/build-info.json
