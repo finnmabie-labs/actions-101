@@ -35,9 +35,19 @@ jobs:
           node-version: 24
       - name: Build
         run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+            name: dist
+            path: dist/
 
   inspect:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - run: ls dist && cat dist/build-info.json
+      - uses: actions/checkout@v7
       - run: ls dist && cat dist/build-info.json
