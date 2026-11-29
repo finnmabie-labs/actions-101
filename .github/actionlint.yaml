@@ -1,0 +1,4 @@
+# Tell actionlint that Blacksmith runner labels are real.
+self-hosted-runner:
+  labels:
+    - blacksmith-*

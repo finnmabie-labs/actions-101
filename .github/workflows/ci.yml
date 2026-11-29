@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         node: [22, 24]
-        os: [ubuntu-latest, ubuntu-24.04-arm]
+        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-4vcpu-ubuntu-2404-arm]
     runs-on: ${{ matrix.os }}
     steps:
       - name: What's in the working directory?
@@ -34,7 +34,7 @@ jobs:
         run: echo "node $(node -v) on $(node -p process.arch), $(nproc) cores" >> "$GITHUB_STEP_SUMMARY"
   build:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2604
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -49,7 +49,7 @@ jobs:
 
   inspect:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2604
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
