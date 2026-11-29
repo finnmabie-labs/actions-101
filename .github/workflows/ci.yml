@@ -8,7 +8,12 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: What's in the working directory?
         run: |
@@ -19,7 +24,7 @@ jobs:
           ls -la
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ matrix.os }}
       - name: run tests
         run: |
           npm ci
