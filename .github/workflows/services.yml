@@ -1,0 +1,42 @@
+name: Services and secrets
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      HAS_GREETING: ${{ secrets.GREETING != '' }}
+    steps:
+      - name: Talk to the database
+        run: psql "$DATABASE_URL" -c "select version();"
+
+      - name: Use a secret
+        env:
+          GREETING: ${{ secrets.GREETING }}
+        run: |
+          if [ -z "$GREETING" ]; then
+            echo "GREETING is empty. In a fork, or before you add the secret, this is what you get."
+          else
+            echo "The secret is $GREETING (GitHub masks it as *** in the log)"
+          fi
+
+      - name: Only runs when the secret exists
+        if: ${{ env.HAS_GREETING == 'true' }}
+        run: echo "Secret is present, so this deploy-like step ran."

@@ -1,0 +1,32 @@
+name: Break it
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: How to fail
+        type: choice
+        options: [pass, fail, oom, timeout]
+        default: fail
+
+jobs:
+  break:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run the scenario
+        timeout-minutes: 1
+        run: ./scripts/break.sh "${{ inputs.mode }}"
+
+      - name: Only runs when something above failed
+        if: failure()
+        run: |
+          echo "This is where you'd keep the VM alive to SSH in (sleep 1800 on Blacksmith)."
+          free -h
+          df -h /
+
+      - name: Always runs, pass or fail
+        if: always()
+        run: echo "Cleanup step. Job status so far is ${{ job.status }}."

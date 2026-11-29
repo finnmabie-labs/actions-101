@@ -91,7 +91,7 @@ Add two jobs to `ci.yml`.
 
 Push. `inspect` fails. Read the error and say out loud why.
 
-Now fix it. In `build`, add `actions/upload-artifact@v7` with `name: dist` and `path: dist/`. In `inspect`, add `actions/download-artifact@v8` with the same name before the `ls`. Push again.
+Now fix it. In `build`, add `actions/upload-artifact@v7` with `name: dist` and `path: dist/`. In `inspect`, add `actions/download-artifact@v8` with the same name and `path: dist/` before the `ls`. Push again. (Without that path it unpacks the files straight into the working directory, not into a `dist` folder.)
 
 **Answer these**
 - In the run's graph, which jobs ran in parallel and which waited? What made them wait?
