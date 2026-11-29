@@ -30,6 +30,8 @@ jobs:
           npm ci
           npm run lint
           npm test
+      - name: Report where this ran
+        run: echo "node $(node -v) on $(node -p process.arch), $(nproc) cores" >> "$GITHUB_STEP_SUMMARY"
   build:
     needs: test
     runs-on: ubuntu-latest
@@ -44,8 +46,6 @@ jobs:
         with:
             name: dist
             path: dist/
-      - name: Report where this ran
-        run: echo "node $(node -v) on $(node -p process.arch), $(nproc) cores" >> "$GITHUB_STEP_SUMMARY"
 
   inspect:
     needs: build
