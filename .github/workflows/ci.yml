@@ -24,7 +24,7 @@ jobs:
           ls -la
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.os }}
+          node-version: ${{ matrix.node }}
       - name: run tests
         run: |
           npm ci
@@ -44,6 +44,8 @@ jobs:
         with:
             name: dist
             path: dist/
+      - name: Report where this ran
+        run: echo "node $(node -v) on $(node -p process.arch), $(nproc) cores" >> "$GITHUB_STEP_SUMMARY"
 
   inspect:
     needs: build
