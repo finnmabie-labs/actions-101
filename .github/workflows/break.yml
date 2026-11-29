@@ -12,7 +12,7 @@ on:
 jobs:
   break:
     runs-on: blacksmith-2vcpu-ubuntu-2604
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 
@@ -23,9 +23,10 @@ jobs:
       - name: Only runs when something above failed
         if: failure()
         run: |
-          echo "This is where you'd keep the VM alive to SSH in (sleep 1800 on Blacksmith)."
           free -h
           df -h /
+          echo "Keeping the VM alive for 30 minutes. SSH in using the line in 'Set up runner', then cancel the run when done."
+          sleep 1800
 
       - name: Always runs, pass or fail
         if: always()
